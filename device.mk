@@ -4,6 +4,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+PRODUCT_VENDOR_KERNEL_HEADERS := hardware/qcom-caf/sm8150/kernel-headers
+
 # Enforce native interfaces of product partition as VNDK
 PRODUCT_PRODUCT_VNDK_VERSION := current
 
@@ -135,9 +137,13 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.consumerir.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.consumerir.xml
 
-# DeviceSettings
+# DeviceParts
 PRODUCT_PACKAGES += \
-    XiaomiParts
+    DeviceParts
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/parts/deviceparts.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/deviceparts.rc \
+    $(LOCAL_PATH)/parts/privapp-permissions-parts.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-parts.xml
 
 # Dex
 ifneq ($(TARGET_BUILD_VARIANT),eng)
@@ -427,6 +433,8 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.sensor.stepdetector.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.stepdetector.xml
 
 # Soong namespaces
+PRODUCT_BOARD_PLATFORM := msmnile
+PRODUCT_USES_QCOM_HARDWARE := true
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     hardware/xiaomi

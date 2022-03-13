@@ -25,7 +25,7 @@
   },
   {
     "remote": "github",
-    "repository": "android_hardware_xiaomi",
+    "repository": "ArrowOS-Devices/android_hardware_xiaomi",
     "target_path": "hardware/xiaomi",
     "branch": "arrow-12.0"
   }
